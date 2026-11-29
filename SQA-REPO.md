@@ -48,7 +48,45 @@ Execution time: 21 seconds
 Artifact generated: fuzzing-results
 
 ## 3. Software Forensics
-This section will be updated after the team's software forensics analysis is completed.
+
+We added structured forensic logging to **10 existing methods** in `KubeSec-master/scanner.py`. Each method uses the `@forensic_scan` decorator in `KubeSec-master/forensic_logger.py`. This records evidence after a scan completes or raises an exception without changing its original return value or error behavior.
+
+### Instrumented methods
+
+| Method | Security check |
+| --- | --- |
+| `scanForSecrets` | Hard-coded credentials and secrets |
+| `scanForOverPrivileges` | Privileged containers |
+| `scanForMissingSecurityContext` | Missing security contexts |
+| `scanForDefaultNamespace` | Default namespace usage |
+| `scanForResourceLimits` | Missing resource limits |
+| `scanForRollingUpdates` | Missing rolling update settings |
+| `scanForMissingNetworkPolicy` | Missing network policies |
+| `scanDockerSock` | Docker socket mounts |
+| `scanForHostNetwork` | Host networking |
+| `scanForHTTP` | HTTP without TLS |
+
+### Evidence and audit records
+
+The JSON Lines audit log records an ISO-8601 UTC timestamp, method name, YAML filename (or `in-memory YAML`), execution status, number of findings, and elapsed milliseconds. Failed scans also record the exception type. It does not store YAML contents, secret values, full local paths, or exception messages.
+
+`run_forensic_demo.py` runs the 10 instrumented methods on examples and writes `forensics/forensic_log.jsonl`. Secret detection uses an entirely synthetic in-memory dictionary rather than real credentials. Other checks use original project YAML fixtures. The demo also produces one intentionally triggered `FileNotFoundError` event.
+
+To isolate the forensic logging layer from the scanner's external `yq` line-number lookup, tests and the demo patch only that helper with a fixed value. They do **not** test the accuracy of SARIF line locations or verify all scanner detection behavior.
+
+### Verification
+
+- **Local forensic unit tests:** 5/5 passed.
+- **Local original parser regression tests:** 23/23 passed in the complete source archive, including its original sample fixtures.
+- **Forensic demo:** 10 successful events and 1 expected missing-file error; finding counts of 2, 1, 1, 1, 0, 1, 1, 1, 1, 0 in method order above.
+- **Scanner behavior:** The tests compare each wrapped method's return value against its original implementation on the same fixture.
+- **Audit privacy and resilience:** Tests confirm secret contents are not recorded and audit-file write errors do not interrupt scans.
+
+The offline local test environment lacked `sarif-om` and `jschema-to-python`; temporary SARIF stand-ins were used to run the local tests. These stand-ins are not included in the repository. GitHub Actions installs the real packages, executes the forensic unit tests and demonstration, and uploads the generated log and console output as a `forensic-evidence` artifact. A successful updated GitHub Actions run is required for final integration verification.
+
+### Lessons learned
+
+We learned to capture reproducible execution evidence from security methods without exposing credentials, to isolate logging from core scanner behavior, and to distinguish isolated forensic tests from end-to-end application testing.
 
 ## 4. Lessons Learned
 Through this project, we learned how to:

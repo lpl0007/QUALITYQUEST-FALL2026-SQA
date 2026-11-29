@@ -12,6 +12,7 @@ import numpy as np
 import json
 from sarif_om import *
 from jschema_to_python.to_json import to_json
+from forensic_logger import forensic_scan
 
 '''Global SarifLog Object definition and Rule definition for SLI-KUBE. Rule IDs are ordered by the sequence as it appears in the TOSEM paper'''
 
@@ -160,6 +161,7 @@ def scanKeys(k_, val_lis):
     return hard_coded_keys    
 
 
+@forensic_scan
 def scanForSecrets(yaml_d): 
     key_lis, dic2ret_secret   = [], {} 
     parser.getKeyRecursively( yaml_d, key_lis )
@@ -182,6 +184,7 @@ def scanForSecrets(yaml_d):
     return dic2ret_secret
 
 
+@forensic_scan
 def scanForOverPrivileges(script_path):
     key_count , privi_dict_return = 0, {} 
     kind_values = [] 
@@ -327,6 +330,7 @@ def scanSingleManifest( path_to_script ):
 
  
 
+@forensic_scan
 def scanForMissingSecurityContext(path_scrpt):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_scrpt )  ): 
@@ -368,6 +372,7 @@ def scanForMissingSecurityContext(path_scrpt):
     return dic 
 
 
+@forensic_scan
 def scanForDefaultNamespace(path_scrpt):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_scrpt )  ): 
@@ -418,6 +423,7 @@ def scanForDefaultNamespace(path_scrpt):
     return dic 
 
 
+@forensic_scan
 def scanForResourceLimits(path_scrpt):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_scrpt )  ): 
@@ -461,6 +467,7 @@ def scanForResourceLimits(path_scrpt):
     return dic 
 
 
+@forensic_scan
 def scanForRollingUpdates(path_script ):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_script )  ): 
@@ -494,6 +501,7 @@ def scanForRollingUpdates(path_script ):
     return dic     
 
 
+@forensic_scan
 def scanForMissingNetworkPolicy(path_script ):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_script )  ): 
@@ -602,6 +610,7 @@ def scanForTrueIPC(path_script ):
                 dic[ cnt ] = []
     return dic  
 
+@forensic_scan
 def scanDockerSock(path_script ):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_script )  ): 
@@ -739,6 +748,7 @@ def runScanner(dir2scan):
     return all_content, sarif_json
 
 
+@forensic_scan
 def scanForHostNetwork(path_script ):
     dic, lis   = {}, []
     if ( parser.checkIfValidK8SYaml( path_script )  ): 
@@ -897,6 +907,7 @@ def scanForAllowPrivileges(path_script ):
                         run.results.append(result)
     return dic  
 
+@forensic_scan
 def scanForHTTP( path2script ):
     sh_files_configmaps = {} 
     http_count = 0 
