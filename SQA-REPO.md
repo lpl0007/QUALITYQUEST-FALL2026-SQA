@@ -48,7 +48,29 @@ Execution time: 21 seconds
 Artifact generated: fuzzing-results
 
 ## 3. Software Forensics
-This section will be updated after the team's software forensics analysis is completed.
+
+We instrumented **10 existing methods** in `KubeSec-master/scanner.py` using the `@forensic_scan` decorator defined in `KubeSec-master/forensic_logger.py`. This leaves the original detection logic unchanged.
+
+| Method | Check |
+| --- | --- |
+| `scanForSecrets` | Hard-coded secrets |
+| `scanForOverPrivileges` | Privileged containers |
+| `scanForMissingSecurityContext` | Missing security contexts |
+| `scanForDefaultNamespace` | Default namespace |
+| `scanForResourceLimits` | Missing resource limits |
+| `scanForRollingUpdates` | Rolling updates |
+| `scanForMissingNetworkPolicy` | Network policies |
+| `scanDockerSock` | Docker socket access |
+| `scanForHostNetwork` | Host networking |
+| `scanForHTTP` | HTTP addresses |
+
+Every JSONL audit record includes a UTC timestamp, method name, input filename, result status, finding count, and runtime. Failed scans also record the exception type. Secret values and configuration contents are not logged.
+
+Run `python -m unittest test_forensics -v` to verify all 10 methods retain their original return values, errors are logged and re-raised, and secret contents are excluded. Run `python run_forensic_demo.py` to generate `forensics/forensic_log.jsonl`. The demo runs all 10 methods using **synthetic YAML data** and records one expected `FileNotFoundError`. External `yq` line-number lookup is stubbed for these forensic-only tests, so they do not verify end-to-end SARIF locations.
+
+GitHub Actions runs the original fuzzing step plus these forensic checks and uploads the `forensic-evidence` artifact containing the JSONL audit log and execution output. Evidence and CI status are available under the repository's **Actions** tab.
+
+**Lessons learned:** Structured auditing enables repeatable forensic evidence without exposing secrets. Checking wrapped methods against their original behavior helps ensure that instrumentation does not change the scanner.
 
 ## 4. Lessons Learned
 Through this project, we learned how to:
