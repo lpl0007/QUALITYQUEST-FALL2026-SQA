@@ -1,4 +1,0 @@
-# Generated forensic evidence and Python caches
-forensics/forensic_log.jsonl
-**/__pycache__/
-.pytest_cache/

@@ -1,10 +1,11 @@
-"""Run the 10 instrumented methods against supplied YAML fixtures and save audit evidence."""
+"""Generate forensic audit evidence from ten scanner methods."""
 
 import contextlib
 import io
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,8 +14,7 @@ sys.path.insert(0, str(ROOT / "KubeSec-master"))
 
 import parser
 import scanner
-from forensic_cases import CASES
-from test_forensics import get_input
+from test_forensics import METHODS, SAMPLE_YAML, sample_input
 
 
 def main():
@@ -23,27 +23,27 @@ def main():
     output.unlink(missing_ok=True)
     os.environ["SQA_FORENSIC_LOG"] = str(output)
 
-    print("Forensic demonstration: original line-number lookup is stubbed (yq not required).")
-    # Only external SARIF line-location lookup is stubbed, not the scanner's detectors.
-    with patch.object(parser, "show_line_for_paths", return_value=[1]):
-        for name, fixture in CASES:
-            value = get_input(name, fixture)
-            with contextlib.redirect_stdout(io.StringIO()):
-                result = getattr(scanner, name)(value)
-            print(f"{name}: {len(result)} findings")
+    print("Forensic demonstration: yq line-number lookup is stubbed.")
+    with tempfile.TemporaryDirectory() as tmp:
+        yaml_path = Path(tmp) / "forensic-sample.yaml"
+        yaml_path.write_text(SAMPLE_YAML, encoding="utf-8")
+        with patch.object(parser, "show_line_for_paths", return_value=[1]):
+            for name in METHODS:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    result = getattr(scanner, name)(sample_input(name, yaml_path))
+                print(f"{name}: {len(result)} findings")
 
-    # Intentionally trigger a missing-file error to demonstrate failure evidence.
     try:
         scanner.scanForHostNetwork(str(ROOT / "missing-example.yaml"))
     except FileNotFoundError:
         print("scanForHostNetwork: expected FileNotFoundError recorded")
 
     records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
-    success = [r for r in records if r["status"] == "success"]
-    errors = [r for r in records if r["status"] == "error"]
-    if len(success) != 10 or len(errors) != 1 or errors[0].get("error_type") != "FileNotFoundError":
-        raise SystemExit("Expected 10 successful forensic events and one controlled error")
-    print(f"Forensic audit log created: {output.relative_to(ROOT)} ({len(records)} entries)")
+    if (len(records) != 11 or
+            sum(record["status"] == "success" for record in records) != 10 or
+            sum(record.get("error_type") == "FileNotFoundError" for record in records) != 1):
+        raise SystemExit("Expected ten successes and one recorded file-not-found error")
+    print(f"Forensic audit log created: forensics/forensic_log.jsonl ({len(records)} entries)")
 
 
 if __name__ == "__main__":
