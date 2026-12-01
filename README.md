@@ -4,7 +4,7 @@
 
 **Team Name:** Quality Quest
 
-**Team Members:** Lanie Louque, Fabiya Mustari, Nathan Evans
+**Team Members:** Lanie Louque (lpl0007@auburn.edu) (COMP 6710), Fabiya Mustari (sfm0024@auburn.edu) (COMP 5710), Nathan Evans (nee0010@auburn.edu) (COMP 5710)
 
 ## Project
 
