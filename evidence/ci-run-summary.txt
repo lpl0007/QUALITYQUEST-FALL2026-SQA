@@ -1,0 +1,51 @@
+SQA PROJECT EXECUTION EVIDENCE
+================================
+Repository: https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA
+Source: GitHub Actions run 46784972538, merged main branch, December 1, 2026 (US Central)
+Workflow: https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA/actions/runs/46784972538
+Result: SUCCESS
+
+Workflow steps (all successful)
+- Run fuzz testing
+- Upload fuzzing results
+- Run forensic unit tests
+- Generate forensic audit evidence
+- Upload forensic evidence
+
+Selected actual GitHub runner output
+------------------------------------
+parser.checkIfWeirdYAML
+Exceptions discovered: 612
+parser.checkIfValidHelm
+Exceptions discovered: 615
+Functions tested: 10
+Total executions: 10000
+Total exceptions discovered: 1227
+Ran 5 tests in 0.142s
+OK
+scanForSecrets: 2 findings
+scanForOverPrivileges: 0 findings
+scanForMissingSecurityContext: 0 findings
+scanForDefaultNamespace: 1 findings
+scanForResourceLimits: 1 findings
+scanForRollingUpdates: 0 findings
+scanForMissingNetworkPolicy: 1 findings
+scanDockerSock: 1 findings
+scanForHostNetwork: 1 findings
+scanForHTTP: 1 findings
+scanForHostNetwork: expected FileNotFoundError recorded
+Forensic audit log created: forensics/forensic_log.jsonl (11 entries)
+
+Workflow artifacts from this run
+--------------------------------
+fuzzing-results
+forensic-evidence
+
+Notes
+-----
+- The excerpt above was transcribed from the actual GitHub Actions job log; it is not simulated output.
+- For full logs and JSONL audit records, open the linked workflow and download the artifacts.
+- 1,227 means exception occurrences, not 1,227 unique confirmed bugs.
+- The forensic demo stubs the optional external yq line-number lookup.
+- The original KubeSec test suite is not run by this workflow.
+- Screenshots of workflow success and test output must be captured from GitHub if required for submission.
