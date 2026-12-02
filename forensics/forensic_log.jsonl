@@ -1,0 +1,11 @@
+{"timestamp_utc": "2026-12-02T04:51:30.286+00:00", "function": "scanForSecrets", "source_file": "in-memory YAML", "status": "success", "findings": 2, "duration_ms": 0.095}
+{"timestamp_utc": "2026-12-02T04:51:30.304+00:00", "function": "scanForOverPrivileges", "source_file": "forensic-sample.yaml", "status": "success", "findings": 0, "duration_ms": 17.099}
+{"timestamp_utc": "2026-12-02T04:51:30.314+00:00", "function": "scanForMissingSecurityContext", "source_file": "forensic-sample.yaml", "status": "success", "findings": 0, "duration_ms": 10.034}
+{"timestamp_utc": "2026-12-02T04:51:30.324+00:00", "function": "scanForDefaultNamespace", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 10.203}
+{"timestamp_utc": "2026-12-02T04:51:30.334+00:00", "function": "scanForResourceLimits", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 10.08}
+{"timestamp_utc": "2026-12-02T04:51:30.345+00:00", "function": "scanForRollingUpdates", "source_file": "forensic-sample.yaml", "status": "success", "findings": 0, "duration_ms": 10.006}
+{"timestamp_utc": "2026-12-02T04:51:30.355+00:00", "function": "scanForMissingNetworkPolicy", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 10.172}
+{"timestamp_utc": "2026-12-02T04:51:30.367+00:00", "function": "scanDockerSock", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 11.731}
+{"timestamp_utc": "2026-12-02T04:51:30.377+00:00", "function": "scanForHostNetwork", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 10.082}
+{"timestamp_utc": "2026-12-02T04:51:30.387+00:00", "function": "scanForHTTP", "source_file": "forensic-sample.yaml", "status": "success", "findings": 1, "duration_ms": 10.149}
+{"timestamp_utc": "2026-12-02T04:51:30.388+00:00", "function": "scanForHostNetwork", "source_file": "missing-example.yaml", "status": "error", "findings": null, "duration_ms": 0.026, "error_type": "FileNotFoundError"}

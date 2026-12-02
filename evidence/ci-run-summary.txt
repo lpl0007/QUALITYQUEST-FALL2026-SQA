@@ -1,51 +1,36 @@
 SQA PROJECT EXECUTION EVIDENCE
 ================================
 Repository: https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA
-Source: GitHub Actions run 46784972538, merged main branch, December 1, 2026 (US Central)
-Workflow: https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA/actions/runs/46784972538
+Recorded successful GitHub Actions run: 46797003307
+Run URL: https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA/actions/runs/46797003307
+Branch: main
+Implementation commit verified: db3f49f38700d0135c9318cf6d0e1f905d91b115
 Result: SUCCESS
 
 Workflow steps (all successful)
+--------------------------------
+- Install dependencies
 - Run fuzz testing
 - Upload fuzzing results
 - Run forensic unit tests
 - Generate forensic audit evidence
 - Upload forensic evidence
 
-Selected actual GitHub runner output
-------------------------------------
-parser.checkIfWeirdYAML
-Exceptions discovered: 612
-parser.checkIfValidHelm
-Exceptions discovered: 615
+Artifacts downloaded and inspected from this run
+------------------------------------------------
+- fuzzing-results (474 bytes)
+- forensic-evidence (1,337 bytes)
+
+Verified output
+---------------
 Functions tested: 10
-Total executions: 10000
-Total exceptions discovered: 1227
-Ran 5 tests in 0.142s
-OK
-scanForSecrets: 2 findings
-scanForOverPrivileges: 0 findings
-scanForMissingSecurityContext: 0 findings
-scanForDefaultNamespace: 1 findings
-scanForResourceLimits: 1 findings
-scanForRollingUpdates: 0 findings
-scanForMissingNetworkPolicy: 1 findings
-scanDockerSock: 1 findings
-scanForHostNetwork: 1 findings
-scanForHTTP: 1 findings
-scanForHostNetwork: expected FileNotFoundError recorded
-Forensic audit log created: forensics/forensic_log.jsonl (11 entries)
+Total executions: 10,000
+Exceptions in parser.checkIfWeirdYAML: 612
+Exceptions in parser.checkIfValidHelm: 615
+Total exception occurrences: 1,227
+Forensic unit tests: 5 passed
+Forensic demo: 10 successful scan records and 1 expected FileNotFoundError record
 
-Workflow artifacts from this run
---------------------------------
-fuzzing-results
-forensic-evidence
+The exception total is repeated occurrences, not 1,227 unique confirmed bugs. Both failing methods raise TypeError on unexpected non-string inputs. The forensic log includes filenames rather than configuration contents or secret values. The demo stubs the optional external yq line-number lookup.
 
-Notes
------
-- The excerpt above was transcribed from the actual GitHub Actions job log; it is not simulated output.
-- For full logs and JSONL audit records, open the linked workflow and download the artifacts.
-- 1,227 means exception occurrences, not 1,227 unique confirmed bugs.
-- The forensic demo stubs the optional external yq line-number lookup.
-- The original KubeSec test suite is not run by this workflow.
-- Screenshots of workflow success and test output must be captured from GitHub if required for submission.
+This summary records the successful implementation run before the report and local demo log updates. The five screenshots in screenshots/ document another earlier successful workflow run, 46785113259 (commit 0287f761e3da1a2f7aae6b82d139c17a235d1b59); see screenshots/README.md for their provenance. The original KubeSec test suite is not run by this workflow.
