@@ -84,8 +84,6 @@ python -m unittest TEST_PARSING -v
 
 The fuzzing output appears in the terminal, and the forensic demo creates `forensics/forensic_log.jsonl`. You can also use the repository's **Actions** tab to rerun the workflow and download its artifacts.
 
-We also verified **23 original parser tests** and **3 original scanner tests** locally; all passed. The complete original KubeSec test suite is not part of our GitHub Actions workflow.
-
 ## 5. Lessons Learned
 
 Through this project, we learned how to:
