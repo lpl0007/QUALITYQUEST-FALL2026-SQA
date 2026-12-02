@@ -11,6 +11,21 @@ Our team selected KubeSec, an existing Python-based project, to apply software q
 
 The goal of this project is to practice software testing, identify potential issues, and improve software quality using different SQA activities.
 
+## Completion Status and Reproduction
+
+All three required technical activities are implemented: fuzzing 10 methods, adding forensic logging to 10 methods, and GitHub Actions continuous integration. The public repository, team README, report, and execution screenshots are present; the team has confirmed its spreadsheet entry. A teammate must still confirm submission of the repository URL on Canvas.
+
+To reproduce our tests, use Python 3.11 and run these commands from the repository root:
+
+```bash
+python -m pip install pyyaml ruamel.yaml pandas numpy sarif-om jschema-to-python
+python fuzz.py
+python -m unittest test_forensics -v
+python run_forensic_demo.py
+```
+
+The first command installs the same Python packages used in GitHub Actions. The remaining commands run 10,000 fuzzing cases, execute the five forensic unit tests, and create `forensics/forensic_log.jsonl` with ten successful scan records and one deliberately triggered error record. For automated reproduction, open the GitHub **Actions** tab, select **SQA Continuous Integration**, and use **Run workflow** on `main`. The workflow uploads `fuzzing-results` and `forensic-evidence` artifacts. The forensic demonstration substitutes the external `yq` line-number lookup, so it verifies forensic logging rather than complete scanner behavior.
+
 ## 1. Fuzz Testing
 We used a Python fuzzing script (fuzz.py) to test the project with generated inputs.
 
@@ -84,15 +99,8 @@ GitHub Actions runs the original fuzzing step plus these forensic checks and upl
 **Lessons learned:** Structured auditing enables repeatable forensic evidence without exposing secrets. Checking wrapped methods against their original behavior helps ensure that instrumentation does not change the scanner.
 
 ## 4. Lessons Learned
-Through this project, we learned how to:
-- Interpret fuzzing exceptions without assuming each exception is a separate defect.
-- Record forensic evidence without storing configuration secrets.
-- Configure a GitHub Actions workflow.
-- Automate testing using continuous integration.
-- Identify and fix missing dependency errors.
-- Read GitHub Actions logs to troubleshoot failures.
-- Save test results as workflow artifacts.
-- Collaborate using a shared GitHub repository.
+
+Fuzzing taught us to distinguish repeated exceptions caused by unexpected input types from separate confirmed software defects. Adding forensic logging to ten scanner methods taught us to record timestamps, findings, and errors without exposing configuration secrets or changing normal scanner results. Automating both activities with GitHub Actions taught us to troubleshoot dependencies, repeat tests consistently, and preserve execution evidence while recognizing that passing targeted checks does not prove the entire original application works.
 
 ## Conclusion
 Our team integrated automated fuzzing for 10 methods, forensic logging for 10 scanner methods, and continuous integration using GitHub Actions. The merged workflow completed successfully with recorded test and audit evidence.
