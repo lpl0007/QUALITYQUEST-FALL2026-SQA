@@ -52,7 +52,7 @@ python -m unittest TEST_PARSING -v
 
 The fuzzing output appears in the terminal, and the forensic demo creates `forensics/forensic_log.jsonl`. You can also open the repository's **Actions** tab to review or rerun the automated workflow and download its artifacts.
 
-We additionally verified **23 original parser tests** and **3 original scanner tests** locally; all passed. We restored 71 original YAML test fixtures but excluded five containing credential-like or private-key material from the public repository. The full original KubeSec test suite is not included in the GitHub Actions checks.
+We additionally verified **23 original parser tests** and **3 original scanner tests** locally; all passed. The complete original KubeSec test suite is not included in our GitHub Actions workflow.
 
 ## 5. Lessons Learned
 Fuzz testing taught us how unexpected inputs can reveal errors and why repeated exceptions do not always mean different bugs. Software forensics taught us to record useful details about program execution while protecting sensitive information. GitHub Actions taught us how to automate tests, troubleshoot dependency issues, and keep evidence of our results.
