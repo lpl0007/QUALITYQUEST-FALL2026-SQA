@@ -64,9 +64,9 @@ Through this project, we learned how to:
 - Read GitHub Actions logs to troubleshoot failures.
 - Save test results as workflow artifacts.
 - Collaborate using a shared GitHub repository.
-- Fuzzing taught us to identify errors from unexpected inputs and distinguish repeated exceptions from separate bugs.
-- Software forensics taught us to record useful execution details without exposing sensitive data or changing scanner behavior.
-- Testing the original project taught us to verify that existing functionality still works after adding new features.
+- Use fuzz testing to find errors caused by unexpected inputs and distinguish repeated exceptions from separate bugs.
+- Record forensic evidence without exposing sensitive data or changing scanner behavior.
+- Verify that original features still work after adding new functionality.
 
 ## Conclusion
 We completed the required fuzzing, software forensics, and CI activities, and verified their results both locally and through GitHub Actions.
