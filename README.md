@@ -33,3 +33,6 @@ The project includes:
 ## Course
 
 Software Quality Assurance - Fall 2026
+
+## AI Acknowledgment
+The author would like to acknowledge the use of GitHub Copilot, an AI-powered coding assistant developed by GitHub, in the preparation of this assignment. GitHub Copilot was used to assist with debugging, identifying and resolving minor code issues, refining implementation details, and improving code quality.
