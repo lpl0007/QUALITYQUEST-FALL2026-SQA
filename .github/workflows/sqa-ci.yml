@@ -35,3 +35,23 @@ jobs:
         with:
           name: fuzzing-results
           path: fuzz-results.log
+
+      - name: Run forensic unit tests
+        run: |
+          python -m unittest test_forensics -v 2>&1 | tee forensic-test-results.txt
+          test ${PIPESTATUS[0]} -eq 0
+
+      - name: Generate forensic audit evidence
+        if: success()
+        run: python run_forensic_demo.py | tee forensic-demo-results.txt
+
+      - name: Upload forensic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forensic-evidence
+          path: |
+            forensics/forensic_log.jsonl
+            forensic-test-results.txt
+            forensic-demo-results.txt
+          if-no-files-found: warn
