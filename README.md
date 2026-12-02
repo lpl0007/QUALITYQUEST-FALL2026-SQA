@@ -15,13 +15,15 @@ The project applies software quality assurance activities to an existing Python 
 ## Repository Structure
 
 - `KubeSec-master/` - Original KubeSec Python project and its existing tests.
-- `fuzz.py` - Automated fuzzing for selected Python methods. *(To be added.)*
-- `SQA-REPO.md` - SQA activities, results, and lessons learned. *(To be added.)*
-- `.github/workflows/` - GitHub Actions configuration for continuous integration. *(To be added.)*
+- `fuzz.py` - Automated fuzzing of 10 Python methods.
+- `SQA-REPO.md` - SQA activities, findings, results, and lessons learned.
+- `.github/workflows/sqa-ci.yml` - Automated fuzzing, forensic tests, and evidence uploads.
+- `KubeSec-master/forensic_logger.py` - Forensic event logger for 10 scanner methods.
+- `test_forensics.py` and `run_forensic_demo.py` - Forensic tests and reproducible audit demonstration.
 
 ## SQA Activities
 
-The project will include:
+The project includes:
 
 1. Automated fuzzing of 10 Python methods.
 2. Forensic analysis integrated into 10 Python methods.

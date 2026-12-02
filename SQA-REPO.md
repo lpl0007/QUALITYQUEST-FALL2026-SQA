@@ -16,7 +16,18 @@ We used a Python fuzzing script (fuzz.py) to test the project with generated inp
 
 Fuzz testing helps identify unexpected behavior, crashes, and potential software defects.
 
-The fuzzing results are saved in fuzz-results.log during the GitHub Actions workflow.
+The script executes **1,000 generated cases for each of 10 methods** (10,000 total) with a fixed random seed. In the [verified merged-branch CI run](https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA/actions/runs/46784972538), it recorded **1,227 exceptions**:
+
+| Method | Tests | Exceptions |
+| --- | ---: | ---: |
+| `parser.checkIfWeirdYAML` | 1,000 | 612 |
+| `parser.checkIfValidHelm` | 1,000 | 615 |
+| The other eight tested methods | 8,000 | 0 |
+| **Total** | **10,000** | **1,227** |
+
+Sample error messages include `TypeError: argument of type 'NoneType' is not iterable` and equivalent messages for `bool` and `int` inputs. Both methods assume an iterable path-like input. Their handling of unexpected types could be improved by validating inputs or returning a controlled error. These are **exception occurrences, not 1,227 separate confirmed software bugs**; some malformed inputs may be outside the intended function contracts. No existing scanner behavior was changed to conceal these results.
+
+The fuzzing results are saved in `fuzz-results.log` during GitHub Actions and uploaded as the `fuzzing-results` artifact.
 
 ## 2. Continuous Integration (CI)
 We implemented continuous integration using GitHub Actions.
@@ -30,7 +41,9 @@ Our workflow performs the following tasks:
 - Installs the required dependencies.
 - Runs the fuzzing script.
 - Saves the fuzzing output.
-- Uploads the results as an artifact.
+- Uploads the fuzzing results as an artifact.
+- Runs five forensic unit tests and the 10-method audit demo.
+- Uploads a separate forensic-evidence artifact with logs and test output.
 
 ### CI Results
 Our first workflow executions failed because of missing Python dependencies.
@@ -39,13 +52,11 @@ We reviewed the error messages and updated the dependency installation step.
 
 After fixing the missing dependencies, the workflow ran successfully.
 
-Successful workflow run: #4
+Verified merged-main workflow: [GitHub Actions run 46784972538](https://github.com/lpl0007/QUALITYQUEST-FALL2026-SQA/actions/runs/46784972538).
 
-Status: Success
+Status: **Success**. Both `fuzzing-results` and `forensic-evidence` are uploaded. All five forensic unit tests passed. The audit demo generated 10 success records and one intentionally triggered error event.
 
-Execution time: 21 seconds
-
-Artifact generated: fuzzing-results
+The configured CI checks passed. The repository does not currently run the complete upstream KubeSec test suite because original `TEST_ARTIFACTS` fixtures are missing.
 
 ## 3. Software Forensics
 
@@ -74,6 +85,8 @@ GitHub Actions runs the original fuzzing step plus these forensic checks and upl
 
 ## 4. Lessons Learned
 Through this project, we learned how to:
+- Interpret fuzzing exceptions without assuming each exception is a separate defect.
+- Record forensic evidence without storing configuration secrets.
 - Configure a GitHub Actions workflow.
 - Automate testing using continuous integration.
 - Identify and fix missing dependency errors.
@@ -82,6 +95,6 @@ Through this project, we learned how to:
 - Collaborate using a shared GitHub repository.
 
 ## Conclusion
-Our team successfully configured a GitHub Actions workflow and executed automated fuzz testing.
+Our team integrated automated fuzzing for 10 methods, forensic logging for 10 scanner methods, and continuous integration using GitHub Actions. The merged workflow completed successfully with recorded test and audit evidence.
 
-This project helped us understand how continuous integration and software testing can support software quality assurance.
+This project helped us understand how fuzzing, forensic logging, and CI support software quality assurance, while highlighting the difference between targeted tests and full application validation.
