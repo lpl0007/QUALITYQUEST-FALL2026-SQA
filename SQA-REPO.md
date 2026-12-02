@@ -55,7 +55,18 @@ The fuzzing output appears in the terminal, and the forensic demo creates `foren
 We additionally verified **23 original parser tests** and **3 original scanner tests** locally; all passed. The complete original KubeSec test suite is not included in our GitHub Actions workflow.
 
 ## 5. Lessons Learned
-Fuzz testing taught us how unexpected inputs can reveal errors and why repeated exceptions do not always mean different bugs. Software forensics taught us to record useful details about program execution while protecting sensitive information. GitHub Actions taught us how to automate tests, troubleshoot dependency issues, and keep evidence of our results.
+
+Through this project, we learned how to:
+
+- Configure a GitHub Actions workflow.
+- Automate testing using continuous integration.
+- Identify and fix missing dependency errors.
+- Read GitHub Actions logs to troubleshoot failures.
+- Save test results as workflow artifacts.
+- Collaborate using a shared GitHub repository.
+- Fuzzing taught us to identify errors from unexpected inputs and distinguish repeated exceptions from separate bugs.
+- Software forensics taught us to record useful execution details without exposing sensitive data or changing scanner behavior.
+- Testing the original project taught us to verify that existing functionality still works after adding new features.
 
 ## Conclusion
 We completed the required fuzzing, software forensics, and CI activities, and verified their results both locally and through GitHub Actions.
